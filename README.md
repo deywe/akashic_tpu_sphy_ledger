@@ -12,19 +12,30 @@ Conventional Tensor Processing Units (TPUs) rely on dense GEMM pipelines and sto
 **Akashic-TPU** replaces linear scalar MAC cells with resonant Phase-Accumulate (**PAC**) cells mapped onto a compact toroidal manifold ($T^4$, **512 KB** in `FP32`). To preserve industrial IP while enabling full black-box verification, the engine is formalized through its observable boundary operators:
 
 1. **Resonant Drift-Suppression Operator $S(\phi)$:**
-   $$\Theta^{*} = \mathcal{C}_{\mathrm{VR}}\!\left(\Theta_{\mathrm{in}};\, S(\phi),\, \mathcal{K}_{\mathrm{priv}}\right), \qquad S(\phi) : \mathbb{S}^1 \times \mathcal{M}_{\mathrm{VR}} \longrightarrow [0, 1]$$
-   Contracts phase deviations toward the Hilbert condensation axis $\Psi$, bounding the global order parameter $R_{\mathrm{GHZ}}(\Theta^{*}) \ge 0.9985$.
+
+```math
+\Theta^{*} = \mathcal{C}_{\mathrm{VR}}\!\left(\Theta_{\mathrm{in}};\, S(\phi),\, \mathcal{K}_{\mathrm{priv}}\right), \qquad S(\phi) : \mathbb{S}^1 \times \mathcal{M}_{\mathrm{VR}} \longrightarrow [0, 1]
+```
+
+Contracts phase deviations toward the Hilbert condensation axis $\Psi$, bounding the global order parameter $R_{\mathrm{GHZ}}(\Theta^{*}) \ge 0.9985$.
 
 2. **Systolic Phase-Accumulate (PAC) Projection:**
-   $$\mathcal{P}_{r,v}(\theta_r^{*}, \mathbf{\Phi}_v) = \Gamma_{\mathrm{VR}}\!\left(\theta_r^{*}, \mathbf{\Phi}_v;\, S(\phi)\right) \cdot \cos\!\left(\theta_r^{*} - \phi_v\right)$$
+
+```math
+\mathcal{P}_{r,v}(\theta_r^{*}, \mathbf{\Phi}_v) = \Gamma_{\mathrm{VR}}\!\left(\theta_r^{*}, \mathbf{\Phi}_v;\, S(\phi)\right) \cdot \cos\!\left(\theta_r^{*} - \phi_v\right)
+```
 
 3. **Deterministic Geodesic Collapse (Zero Softmax):**
-   $$v^{*} = \underset{v \in \{0,\dots,V-1\}}{\arg\max}\; E_{\mathrm{lock}}(v)$$
+
+```math
+v^{*} = \underset{v \in \{0,\dots,V-1\}}{\arg\max}\; E_{\mathrm{lock}}(v)
+```
 
 4. **Chained SHA-256 Forensic Ledger:**
-   $$H_n = \mathrm{SHA\text{-}256}\!\left(H_{n-1} \;\Vert{}\; \mathrm{payload}_n\right), \quad H_{-1} = 0^{64}$$
 
----
+```math
+H_n = \mathrm{SHA\text{-}256}\!\left(H_{n-1} \;\|\; \mathrm{payload}_n\right), \quad H_{-1} = 0^{64}
+```
 
 ## ⚡ Experimental Benchmarks ($64 \times 32,000$ Grid | $2.05\text{ M PACs}$)
 
