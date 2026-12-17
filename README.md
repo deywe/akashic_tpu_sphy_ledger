@@ -64,17 +64,6 @@ akashic_tpu_sphy_ledger/
 └── README.md                            # Project documentation & benchmarks
 
 
-## 📂 Repository Structure
-
-```text
-akashic_tpu_sphy_ledger/
-├── docs/                                # Paper assets, LaTeX source & telemetry figures
-├── akashic_tpu_sphy_dataset.csv         # Chained SHA-256 forensic inference dataset (100 frames)
-├── audit_and_plot_akashic_tpu.py        # Forensic SHA-256 auditor & plotter (Portuguese)
-├── audit_and_plot_akashic_tpu_ang.py    # Forensic SHA-256 auditor & plotter (English)
-└── README.md                            # Project documentation & benchmarks
-```
-
 ---
 
 ## 🛠️ Requirements & How to Run the Audit
