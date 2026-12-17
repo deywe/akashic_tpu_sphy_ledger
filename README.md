@@ -22,7 +22,7 @@ Conventional Tensor Processing Units (TPUs) rely on dense GEMM pipelines and sto
    $$v^{*} = \underset{v \in \{0,\dots,V-1\}}{\arg\max}\; E_{\mathrm{lock}}(v)$$
 
 4. **Chained SHA-256 Forensic Ledger:**
-   $$H_n = \mathrm{SHA\text{-}256}\!\left(H_{n-1} \;\|\; \mathrm{payload}_n\right), \quad H_{-1} = 0^{64}$$
+   $$H_n = \mathrm{SHA\text{-}256}\!\left(H_{n-1} \;\Vert{}\; \mathrm{payload}_n\right), \quad H_{-1} = 0^{64}$$
 
 ---
 
@@ -41,6 +41,17 @@ Tested locally on an 8-thread x86_64 CPU and an entry-level **NVIDIA GeForce GTX
 > **Note on Determinism & Cross-Backend Parity:** Both OpenMP (`-ffast-math`) and CUDA (`-use_fast_math`) exhibit 100% intra-backend determinism and match to within $10^{-6}$ in $E_{\mathrm{lock}}$. Disabling fast-math approximations or extending the tie-breaker across the full $T^4$ coordinates $(\phi_1, \phi_2, \phi_3)$ yields strict bit-exact cross-backend token parity.
 
 ---
+
+## 📂 Repository Structure
+
+```text
+akashic_tpu_sphy_ledger/
+├── docs/                                # Paper assets, LaTeX source & telemetry figures
+├── akashic_tpu_sphy_dataset.csv         # Chained SHA-256 forensic inference dataset (100 frames)
+├── audit_and_plot_akashic_tpu.py        # Forensic SHA-256 auditor & plotter (Portuguese)
+├── audit_and_plot_akashic_tpu_ang.py    # Forensic SHA-256 auditor & plotter (English)
+└── README.md                            # Project documentation & benchmarks
+
 
 ## 📂 Repository Structure
 
