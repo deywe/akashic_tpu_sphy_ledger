@@ -1,4 +1,4 @@
-```markdown
+
 # Akashic-TPU: Deterministic Systolic Phase Array with VR 2.0 Hilbert Condensation
 
 Official forensic proof and benchmark repository for **Akashic-TPU** — a deterministic, weight-stationary systolic phase array designed to eliminate numerical and temporal phase drift in edge inference using the **SPHY** (Symbiotic Phase Harmonics) resonant coupling operator **$S(\phi)$**.
@@ -98,4 +98,4 @@ Both scripts will:
 Founder & Researcher — **Harpia Quantum** / **Black Swan Research**  
 Belém, Pará, Brazil  
 Repository: [https://github.com/deywe/akashic_tpu_sphy_ledger](https://github.com/deywe/akashic_tpu_sphy_ledger)
-```
+
